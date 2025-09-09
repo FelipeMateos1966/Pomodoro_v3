@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FocusFlow</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#4A90E2">
+</head>
+<body>
+    <div id="app-container" class="state-work">
+        <header>
+            <h1>FocusFlow</h1>
+            <button id="settings-btn" class="icon-btn">⚙️</button>
+        </header>
+
+        <main>
+            <div id="timer">
+                <svg id="progress-ring" width="220" height="220">
+                    <circle class="progress-ring__bg" cx="110" cy="110" r="100"/>
+                    <circle class="progress-ring__fg" cx="110" cy="110" r="100"/>
+                </svg>
+                <div id="time-display">25:00</div>
+                <div id="current-state-label">Work</div>
+            </div>
+
+            <div id="cycle-indicators"></div>
+
+            <div id="controls">
+                <button id="start-pause-btn">Iniciar</button>
+                <button id="skip-btn">Saltar</button>
+                <button id="reset-btn">Reiniciar Ciclo</button>
+            </div>
+        </main>
+    </div>
+
+    <div id="settings-modal" class="hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Configuración</h2>
+                <button id="close-settings-btn" class="icon-btn">&times;</button>
+            </div>
+            <div class="settings-grid">
+                <label for="work-duration">Trabajo (min)</label>
+                <input type="number" id="work-duration" value="25" min="1">
+                
+                <label for="short-break-duration">Descanso Corto (min)</label>
+                <input type="number" id="short-break-duration" value="5" min="1">
+                
+                <label for="long-break-duration">Descanso Largo (min)</label>
+                <input type="number" id="long-break-duration" value="15" min="1">
+                
+                <label for="cycles-before-long-break">Ciclos por ronda</label>
+                <input type="number" id="cycles-before-long-break" value="4" min="1">
+            </div>
+            <div class="settings-toggle">
+                <label for="auto-continue-toggle">Continuación Automática</label>
+                <label class="switch">
+                    <input type="checkbox" id="auto-continue-toggle">
+                    <span class="slider round"></span>
+                </label>
+            </div>
+             <div class="settings-toggle">
+                <label for="tick-sound-toggle">Sonido de Tic-Tac</label>
+                <label class="switch">
+                    <input type="checkbox" id="tick-sound-toggle">
+                    <span class="slider round"></span>
+                </label>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
